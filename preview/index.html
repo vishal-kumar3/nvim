@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Documentation for a custom NvChad Neovim configuration — plugins, LSP, keybindings."
+    />
+    <title>NvChad Config · Docs</title>
+    <script>
+      (function () {
+        var s = localStorage.getItem("nvim-docs-theme");
+        var dark =
+          s === "dark" ||
+          (s !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <!-- Set data-base when hosting under a subpath, e.g. data-base="/nvim/preview/" -->
+  </head>
+  <body data-base="">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      Menu
+    </button>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <p class="brand">Neovim Config <span>docs</span></p>
+        <p class="tagline">NvChad v2.5 · Neovim 0.11+</p>
+
+        <nav id="nav">
+          <div class="nav-group">
+            <p class="nav-label">Guide</p>
+            <a href="#home" class="nav-link" data-page="home">Overview</a>
+            <a href="#structure" class="nav-link" data-page="structure">Structure</a>
+            <a href="#plugins" class="nav-link" data-page="plugins">Plugins</a>
+          </div>
+          <div class="nav-group">
+            <p class="nav-label">Tooling</p>
+            <a href="#lsp" class="nav-link" data-page="lsp">LSP</a>
+            <a href="#formatters" class="nav-link" data-page="formatters">Formatters</a>
+            <a href="#telescope" class="nav-link" data-page="telescope">Telescope</a>
+            <a href="#languages" class="nav-link" data-page="languages">Languages</a>
+            <a href="#ai" class="nav-link" data-page="ai">AI / OpenCode</a>
+          </div>
+          <div class="nav-group">
+            <p class="nav-label">Reference</p>
+            <a href="#keybindings" class="nav-link" data-page="keybindings">Keybindings</a>
+          </div>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-icon theme-icon--light" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon--dark" aria-hidden="true">☽</span>
+          <span class="theme-label">Dark mode</span>
+        </button>
+      </aside>
+
+      <main class="main" id="content">
+        <p class="page-loading">Loading…</p>
+      </main>
+    </div>
+
+    <script src="assets/js/keybindings-data.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

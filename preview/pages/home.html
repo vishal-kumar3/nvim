@@ -1,0 +1,102 @@
+<div class="page-header">
+  <h1>Overview</h1>
+  <p class="lead">
+    Custom <strong>NvChad v2.5</strong> configuration on <strong>Neovim 0.11+</strong>, using the
+    native <code>vim.lsp.config</code> API, conform.nvim format-on-save, Telescope with framework-aware
+    ignores, OpenCode AI integration, and language tooling for Go, Python, JS/TS, C/C++, and Elixir.
+  </p>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>NvChad v2.5</h3>
+    <p>Base framework with chadracula-evondev theme, NvDash startup, Mason LSP installers.</p>
+    <span class="card-tag">Framework</span>
+  </div>
+  <div class="card">
+    <h3>Neovim 0.11</h3>
+    <p><code>vim.lsp.config</code> + <code>vim.lsp.enable</code> instead of legacy lspconfig setup.</p>
+    <span class="card-tag">LSP</span>
+  </div>
+  <div class="card">
+    <h3>Format on save</h3>
+    <p>conform.nvim with per-filetype formatters and LSP fallback.</p>
+    <span class="card-tag">Formatting</span>
+  </div>
+  <div class="card">
+    <h3>OpenCode + Cursor</h3>
+    <p>AI assistant via opencode.nvim; auth through <code>CURSOR_API_KEY</code>.</p>
+    <span class="card-tag">AI</span>
+  </div>
+</div>
+
+<h2>Highlights</h2>
+<ul>
+  <li><strong>Leader:</strong> Space (<code>&lt;Space&gt;</code>)</li>
+  <li><strong>Theme:</strong> chadracula-evondev with custom NvDash ASCII header</li>
+  <li><strong>Relative numbers</strong> enabled globally; expandtab for Python and HTML</li>
+  <li><strong>TMUX navigation:</strong> <kbd>C-h</kbd>/<kbd>C-j</kbd>/<kbd>C-k</kbd>/<kbd>C-l</kbd> move between panes</li>
+  <li><strong>Visual-line motion:</strong> <kbd>j</kbd>/<kbd>k</kbd> map to <code>gj</code>/<code>gk</code></li>
+  <li><strong>Gitsigns:</strong> current-line blame enabled via plugin opts</li>
+  <li><strong>Telescope:</strong> excludes <code>.git</code> metadata but keeps <code>.github/workflows</code> searchable</li>
+</ul>
+
+<h2>Removed / not used</h2>
+<p class="text-muted">
+  This config intentionally drops duplicate or unused plugins: <strong>vim-wakatime</strong>,
+  <strong>nvmenu</strong>, <strong>minty</strong>, and <strong>volt</strong>. NvChad's built-in
+  <code>menu</code> plugin handles the dashboard menu instead.
+</p>
+
+<h2>Quick links</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>What you'll find</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="#structure">Structure</a></td>
+        <td>Directory layout and bootstrap flow</td>
+      </tr>
+      <tr>
+        <td><a href="#plugins">Plugins</a></td>
+        <td>Lazy.nvim plugin list and overrides</td>
+      </tr>
+      <tr>
+        <td><a href="#lsp">LSP</a></td>
+        <td>Servers, settings, and attach hooks</td>
+      </tr>
+      <tr>
+        <td><a href="#formatters">Formatters</a></td>
+        <td>conform.nvim per-filetype formatters</td>
+      </tr>
+      <tr>
+        <td><a href="#telescope">Telescope</a></td>
+        <td>fd/ripgrep ignore patterns</td>
+      </tr>
+      <tr>
+        <td><a href="#languages">Languages</a></td>
+        <td>Treesitter, Mason packages, tooling</td>
+      </tr>
+      <tr>
+        <td><a href="#ai">AI / OpenCode</a></td>
+        <td>Cursor provider setup and keymaps</td>
+      </tr>
+      <tr>
+        <td><a href="#keybindings">Keybindings</a></td>
+        <td>Searchable reference of all mappings</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout">
+  <strong>Local preview</strong>
+  Run <code>python3 -m http.server 8080</code> inside the <code>preview/</code> directory and open
+  <code>http://localhost:8080</code>. For GitHub Pages subpaths, set <code>data-base</code> on
+  <code>index.html</code>.
+</div>

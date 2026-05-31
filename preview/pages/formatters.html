@@ -1,0 +1,138 @@
+<div class="page-header">
+  <h1>Formatters</h1>
+  <p class="lead">
+    Formatting is handled by <strong>conform.nvim</strong> with <strong>format on save</strong> and
+    LSP fallback when no formatter is configured.
+  </p>
+</div>
+
+<h2>Format on save</h2>
+<pre><code>format_on_save = {
+  timeout_ms = 500,
+  lsp_fallback = true,
+}</code></pre>
+<p>
+  Manual format: <kbd>Space fm</kbd> (also available in visual mode) runs
+  <code>require("conform").format { lsp_fallback = true }</code>.
+</p>
+
+<h2>Formatters by filetype</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Filetype</th>
+        <th>Formatters (in order)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>go</td>
+        <td><code>gofumpt</code>, <code>goimports_reviser</code>, <code>golines</code></td>
+      </tr>
+      <tr>
+        <td>python</td>
+        <td><code>black</code></td>
+      </tr>
+      <tr>
+        <td>javascript</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>javascriptreact</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>typescript</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>typescriptreact</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>css</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>html</td>
+        <td><code>prettierd</code>, <code>djlint</code></td>
+      </tr>
+      <tr>
+        <td>markdown</td>
+        <td><code>prettierd</code></td>
+      </tr>
+      <tr>
+        <td>c</td>
+        <td><code>clang-format</code></td>
+      </tr>
+      <tr>
+        <td>cpp</td>
+        <td><code>clang-format</code></td>
+      </tr>
+      <tr>
+        <td>elixir</td>
+        <td><code>mix format</code></td>
+      </tr>
+      <tr>
+        <td>eelixir</td>
+        <td><code>mix format</code></td>
+      </tr>
+      <tr>
+        <td>heex</td>
+        <td><code>mix format</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Go formatting pipeline</h2>
+<ol>
+  <li><strong>gofumpt</strong> — stricter gofmt with extra rules</li>
+  <li><strong>goimports_reviser</strong> — fixes and groups imports</li>
+  <li><strong>golines</strong> — wraps long lines</li>
+</ol>
+<p>Mason installs <code>gofumpt</code>, <code>goimports-reviser</code>, and <code>golines</code>.</p>
+
+<h2>C/C++ vs clangd</h2>
+<p>
+  clangd's built-in formatter is disabled on attach. conform uses Mason's
+  <code>clang-format</code> binary instead, keeping formatting consistent with project
+  <code>.clang-format</code> files.
+</p>
+
+<h2>Editor options affecting format</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Value</th>
+        <th>Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tabstop</code></td>
+        <td>4</td>
+        <td>global</td>
+      </tr>
+      <tr>
+        <td><code>shiftwidth</code></td>
+        <td>4</td>
+        <td>global</td>
+      </tr>
+      <tr>
+        <td><code>expandtab</code></td>
+        <td>true</td>
+        <td>python, html (FileType autocmd)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout success">
+  <strong>Tip</strong>
+  If format-on-save fails silently, check Mason paths and run
+  <code>:ConformInfo</code> in Neovim to see which formatters are available.
+</div>

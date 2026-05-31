@@ -1,0 +1,108 @@
+<div class="page-header">
+  <h1>Telescope</h1>
+  <p class="lead">
+    Telescope is extended in <code>configs/telescope.lua</code> with framework-aware ignore patterns.
+    Git metadata is excluded, but <code>.github/workflows</code> remains searchable.
+  </p>
+</div>
+
+<h2>Design goal</h2>
+<p>
+  Use <code>/.git/</code> path patterns (not a blanket <code>.git</code> exclude) so CI workflow files
+  under <code>.github/</code> still appear in find_files and live_grep results.
+</p>
+
+<h2>Keybindings</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>Picker</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>&lt;leader&gt;ff</code></td><td>find_files</td></tr>
+      <tr><td><code>&lt;leader&gt;fa</code></td><td>find_files (follow, no_ignore, hidden)</td></tr>
+      <tr><td><code>&lt;leader&gt;fw</code></td><td>live_grep</td></tr>
+      <tr><td><code>&lt;leader&gt;fb</code></td><td>buffers</td></tr>
+      <tr><td><code>&lt;leader&gt;fh</code></td><td>help_tags</td></tr>
+      <tr><td><code>&lt;leader&gt;fo</code></td><td>oldfiles</td></tr>
+      <tr><td><code>&lt;leader&gt;fz</code></td><td>current_buffer_fuzzy_find</td></tr>
+      <tr><td><code>&lt;leader&gt;ma</code></td><td>marks</td></tr>
+      <tr><td><code>&lt;leader&gt;cm</code></td><td>git_commits</td></tr>
+      <tr><td><code>&lt;leader&gt;gt</code></td><td>git_status</td></tr>
+      <tr><td><code>&lt;leader&gt;pt</code></td><td>terms (hidden terminals)</td></tr>
+      <tr><td><code>&lt;leader&gt;th</code></td><td>NvChad themes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>find_files — fd excludes</h2>
+<p>When <code>fd</code> is available, find_files uses a custom command with these exclusions:</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Excluded patterns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>VCS</td>
+        <td><code>.git</code> (metadata only — not <code>.github</code>)</td>
+      </tr>
+      <tr>
+        <td>JS/TS</td>
+        <td>node_modules, .next, dist, build, .turbo, .parcel-cache, coverage, .nyc_output, .output, .svelte-kit, .angular, .vite</td>
+      </tr>
+      <tr>
+        <td>Python</td>
+        <td>__pycache__, .venv, venv, .pytest_cache, .mypy_cache, .ruff_cache, .tox, .eggs, *.egg-info</td>
+      </tr>
+      <tr>
+        <td>Go</td>
+        <td>vendor</td>
+      </tr>
+      <tr>
+        <td>C/C++</td>
+        <td>cmake-build-*</td>
+      </tr>
+      <tr>
+        <td>Elixir</td>
+        <td>_build, deps</td>
+      </tr>
+      <tr>
+        <td>General</td>
+        <td>.cache, out, bin, obj</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>file_ignore_patterns</h2>
+<p>Fallback Lua patterns for pickers when fd isn't used:</p>
+<pre><code>"/%.git/",           -- VCS internals, not .github
+"node_modules",
+"/%.next/", "/dist/", "/build/",
+"__pycache__", "/%.venv/", "/vendor/",
+"/_build/", "/deps/",
+-- … (full list in configs/telescope.lua)</code></pre>
+
+<h2>live_grep — ripgrep</h2>
+<p>
+  Ripgrep respects <code>.gitignore</code> by default. Additional args strip only VCS metadata:
+</p>
+<pre><code>additional_args = function()
+  return { "--glob", "!.git/**" }
+end</code></pre>
+<p>
+  This hides <code>.git/objects</code> etc. while leaving <code>.github/workflows/*.yml</code> visible.
+</p>
+
+<div class="callout">
+  <strong>NvDash shortcuts</strong>
+  The startup dashboard maps <kbd>Spc f f</kbd>, <kbd>Spc f o</kbd>, <kbd>Spc f w</kbd>, and
+  <kbd>Spc t h</kbd> to the same Telescope pickers.
+</div>

@@ -1,0 +1,161 @@
+<div class="page-header">
+  <h1>Plugins</h1>
+  <p class="lead">
+    Plugins are managed by lazy.nvim. NvChad v2.5 provides the core UI/LSP/completion stack; custom
+    plugins live in <code>lua/plugins/</code>.
+  </p>
+</div>
+
+<h2>NvChad core (v2.5)</h2>
+<p>Imported via <code>{ "NvChad/NvChad", branch = "v2.5", import = "nvchad.plugins" }</code>:</p>
+<ul>
+  <li>base46 + ui — theming, statusline, tabufline, nvdash</li>
+  <li>nvim-lspconfig bridge + Mason</li>
+  <li>nvim-cmp + LuaSnip + friendly-snippets</li>
+  <li>which-key.nvim, indent-blankline, nvim-autopairs</li>
+  <li>telescope.nvim, nvim-tree, gitsigns (opts overridden below)</li>
+  <li>menu — dashboard / context menu (replaces nvmenu)</li>
+</ul>
+
+<h2>Custom plugins</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Plugin</th>
+        <th>File</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>stevearc/conform.nvim</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Format on save; opts from <code>configs/conform.lua</code></td>
+      </tr>
+      <tr>
+        <td>neovim/nvim-lspconfig</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Triggers <code>configs/lspconfig.lua</code> on User FilePost</td>
+      </tr>
+      <tr>
+        <td>mfussenegger/nvim-dap</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Debug adapter protocol core</td>
+      </tr>
+      <tr>
+        <td>leoluz/nvim-dap-go</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Go test debugging (<code>ft = "go"</code>)</td>
+      </tr>
+      <tr>
+        <td>olexsmir/gopher.nvim</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Go struct tags; builds with GoInstallDeps</td>
+      </tr>
+      <tr>
+        <td>nvim-treesitter</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Extended ensure_installed list</td>
+      </tr>
+      <tr>
+        <td>windwp/nvim-ts-autotag</td>
+        <td><code>plugins/init.lua</code></td>
+        <td>Auto-close JSX/TSX tags</td>
+      </tr>
+      <tr>
+        <td>nickjvandyke/opencode.nvim</td>
+        <td><code>plugins/opencode.lua</code></td>
+        <td>OpenCode AI; <code>lazy = false</code></td>
+      </tr>
+      <tr>
+        <td>lewis6991/gitsigns.nvim</td>
+        <td><code>plugins/gitsigns.lua</code></td>
+        <td><code>current_line_blame = true</code></td>
+      </tr>
+      <tr>
+        <td>nvim-telescope/telescope.nvim</td>
+        <td><code>plugins/telescope.lua</code></td>
+        <td>Merged with <code>configs/telescope.lua</code></td>
+      </tr>
+      <tr>
+        <td>nvim-tree/nvim-tree.lua</td>
+        <td><code>plugins/nvimtree.lua</code></td>
+        <td><code>git_ignored = false</code> — show ignored files</td>
+      </tr>
+      <tr>
+        <td>folke/persistence.nvim</td>
+        <td><code>plugins/persistence.lua</code></td>
+        <td>Session restore to stdpath state/sessions</td>
+      </tr>
+      <tr>
+        <td>kawre/leetcode.nvim</td>
+        <td><code>plugins/leetcode.lua</code></td>
+        <td>LeetCode in Neovim; C++ injector snippets</td>
+      </tr>
+      <tr>
+        <td>christoomey/vim-tmux-navigator</td>
+        <td><code>plugins/vim-tmux-navigator.lua</code></td>
+        <td>Seamless TMUX pane navigation</td>
+      </tr>
+      <tr>
+        <td>nvzone/timerly</td>
+        <td><code>plugins/timerly.lua</code></td>
+        <td>Timer overlay; <code>cmd = TimerlyToggle</code></td>
+      </tr>
+      <tr>
+        <td>olrtg/nvim-emmet</td>
+        <td><code>plugins/nvim-emmet.lua</code></td>
+        <td>Emmet wrap mapping <code>&lt;leader&gt;xe</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Removed plugins</h2>
+<p>Not configured in this setup (avoid duplicates with NvChad built-ins):</p>
+<ul>
+  <li><strong>vim-wakatime</strong> — time tracking removed</li>
+  <li><strong>nvmenu</strong> — use NvChad <code>menu</code> instead</li>
+  <li><strong>minty</strong> — color picker not needed</li>
+  <li><strong>volt</strong> — duplicate functionality removed</li>
+</ul>
+
+<h2>Mason packages</h2>
+<p>Installed via <code>chadrc.lua</code> → <code>mason.pkgs</code>:</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Packages</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Go</td>
+        <td>gopls, gofumpt, golines, goimports, goimports-reviser</td>
+      </tr>
+      <tr>
+        <td>Python</td>
+        <td>pyright, black, mypy, ruff, debugpy</td>
+      </tr>
+      <tr>
+        <td>Web</td>
+        <td>eslint-lsp, emmet-language-server, prettier, prettierd, tailwindcss-language-server, typescript-language-server</td>
+      </tr>
+      <tr>
+        <td>C/C++</td>
+        <td>clangd, clang-format</td>
+      </tr>
+      <tr>
+        <td>Elixir</td>
+        <td>elixir-ls</td>
+      </tr>
+      <tr>
+        <td>Other</td>
+        <td>marksman (markdown)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

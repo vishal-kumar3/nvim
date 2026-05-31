@@ -40,8 +40,6 @@ map({ "n", "t" }, "<leader>tt", function()
   require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
 end, { desc = "terminal horizontal toggle" })
 
-
-
 -- Gopher mappings
 map("n", "<leader>gsj", "<cmd> GoTagAdd json <CR>", { desc = "Gopher Add json struct tags" })
 map("n", "<leader>gsy", "<cmd> GoTagAdd yaml <CR>", { desc = "Gopher Add yaml struct tags" })
@@ -64,7 +62,6 @@ map("n", "<leader>lf", function()
 end, { desc = "LSP Floating diagnostic" })
 
 -- gitsigns mappings
-map("n", "<leader>ph", "<cmd>Gitsigns preview_hunk<CR>", { desc = "Gitsigns Git preview hunk" })
 map("n", "<leader>ph", "<cmd>Gitsigns preview_hunk<CR>", { desc = "Gitsigns Preview hunk" })
 map("n", "<leader>bl", "<cmd>Gitsigns blame_line<CR>", { desc = "Gitsigns Blame line" })
 map("n", "<leader>tb", "<cmd>Gitsigns toggle_current_line_blame<CR>", { desc = "Gitsigns Toggle line blame" })
@@ -134,7 +131,6 @@ vim.keymap.set("n", "<leader>cf", function()
   vim.cmd("split " .. output_file)
   vim.cmd "wincmd h"
 end, { desc = "Create new C++ problem folder with template and tests" })
-
 
 -- insert @spec suggestion
 vim.keymap.set("n", "<leader>es", function()

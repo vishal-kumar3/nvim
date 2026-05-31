@@ -13,6 +13,20 @@ vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"
 
+local data_path = vim.fn.stdpath "data"
+for _, plugin in ipairs { "base46", "ui", "plenary.nvim" } do
+  local plugin_path = data_path .. "/lazy/" .. plugin
+  if vim.uv.fs_stat(plugin_path) then
+    vim.opt.rtp:append(plugin_path)
+  end
+end
+
+if not vim.uv.fs_stat(vim.g.base46_cache .. "defaults") then
+  pcall(function()
+    require("base46").load_all_highlights()
+  end)
+end
+
 -- load plugins
 require("lazy").setup({
   {

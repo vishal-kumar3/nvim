@@ -1,0 +1,101 @@
+<div class="page-header">
+  <h1>AI / OpenCode</h1>
+  <p class="lead">
+    AI assistance is provided by <strong>opencode.nvim</strong> talking to the OpenCode CLI server,
+    authenticated via <strong>CURSOR_API_KEY</strong> and a Cursor provider in OpenCode config.
+  </p>
+</div>
+
+<h2>Plugin</h2>
+<p>
+  <code>nickjvandyke/opencode.nvim</code> (<code>lazy = false</code>) with optional snacks.nvim picker
+  integration for sending prompts from Telescope-style pickers.
+</p>
+
+<h2>Setup checklist</h2>
+<ol>
+  <li>
+    Set <code>CURSOR_API_KEY</code> in your environment (Cursor dashboard → Integrations → User API
+    Keys).
+  </li>
+  <li>
+    Install the OpenCode CLI, e.g. <code>npm i -g opencode-ai</code>.
+  </li>
+  <li>
+    Configure <code>~/.config/opencode/opencode.json</code> with a Cursor provider (e.g.
+    cursor-oauth-opencode or opencode-cursor — see those projects' READMEs).
+  </li>
+  <li>
+    OpenCode auth uses <code>CURSOR_API_KEY</code> via the OpenCode server — not stored in this
+    Neovim config.
+  </li>
+</ol>
+
+<h2>Neovim options</h2>
+<pre><code>vim.g.opencode_opts = {
+  lsp = { enabled = true },
+}
+vim.o.autoread = true</code></pre>
+
+<h2>Keybindings</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>Mode</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>&lt;leader&gt;oa</code></td>
+        <td>normal, visual</td>
+        <td>Ask OpenCode with <code>@this:</code> context (submit immediately)</td>
+      </tr>
+      <tr>
+        <td><code>&lt;leader&gt;os</code></td>
+        <td>normal, visual</td>
+        <td>Open action selector</td>
+      </tr>
+      <tr>
+        <td><code>&lt;leader&gt;ot</code></td>
+        <td>normal</td>
+        <td>Toggle OpenCode panel</td>
+      </tr>
+      <tr>
+        <td><code>&lt;leader&gt;oo</code></td>
+        <td>normal, visual</td>
+        <td>Operator: add line with <code>@this</code> prompt (expr mapping)</td>
+      </tr>
+      <tr>
+        <td><code>&lt;S-C-u&gt;</code></td>
+        <td>normal</td>
+        <td>Scroll session half page up</td>
+      </tr>
+      <tr>
+        <td><code>&lt;S-C-d&gt;</code></td>
+        <td>normal</td>
+        <td>Scroll session half page down</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Snacks picker (optional)</h2>
+<p>
+  When snacks.nvim is available, the picker input maps <kbd>Alt-a</kbd> to
+  <code>opencode_send</code> for sending selection context to OpenCode.
+</p>
+
+<div class="callout warning">
+  <strong>Security</strong>
+  Never commit API keys to this repo. Export <code>CURSOR_API_KEY</code> in your shell profile or
+  secret manager; OpenCode reads it at runtime.
+</div>
+
+<h2>LSP integration</h2>
+<p>
+  With <code>lsp.enabled = true</code>, OpenCode can use LSP context for smarter prompts around the
+  current buffer and symbols.
+</p>

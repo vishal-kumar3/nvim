@@ -1,0 +1,92 @@
+<div class="page-header">
+  <h1>Config structure</h1>
+  <p class="lead">
+    NvChad is bootstrapped from <code>init.lua</code> via lazy.nvim. User overrides live under
+    <code>lua/</code> and are imported after the NvChad plugin bundle.
+  </p>
+</div>
+
+<h2>Directory tree</h2>
+<div class="file-tree"><span class="dir">~/.config/nvim/</span>
+├── <span class="file">init.lua</span>              <span class="text-muted"># bootstrap lazy, load theme, options, mappings</span>
+├── <span class="file">lazy-lock.json</span>      <span class="text-muted"># pinned plugin versions</span>
+└── <span class="dir">lua/</span>
+    ├── <span class="file">chadrc.lua</span>          <span class="text-muted"># NvChad UI: theme, nvdash, mason pkgs</span>
+    ├── <span class="file">options.lua</span>         <span class="text-muted"># vim.opt overrides</span>
+    ├── <span class="file">mappings.lua</span>        <span class="text-muted"># custom keymaps (requires nvchad.mappings)</span>
+    ├── <span class="dir">configs/</span>
+    │   ├── <span class="file">lazy.lua</span>        <span class="text-muted"># lazy.nvim performance + UI icons</span>
+    │   ├── <span class="file">lspconfig.lua</span>   <span class="text-muted"># vim.lsp.config / vim.lsp.enable</span>
+    │   ├── <span class="file">conform.lua</span>     <span class="text-muted"># formatters_by_ft + format_on_save</span>
+    │   └── <span class="file">telescope.lua</span>   <span class="text-muted"># fd excludes + file_ignore_patterns</span>
+    └── <span class="dir">plugins/</span>
+        ├── <span class="file">init.lua</span>        <span class="text-muted"># conform, lspconfig, dap, treesitter, …</span>
+        ├── <span class="file">opencode.lua</span>
+        ├── <span class="file">gitsigns.lua</span>
+        ├── <span class="file">telescope.lua</span>
+        ├── <span class="file">nvimtree.lua</span>
+        ├── <span class="file">persistence.lua</span>
+        ├── <span class="file">leetcode.lua</span>
+        ├── <span class="file">vim-tmux-navigator.lua</span>
+        ├── <span class="file">timerly.lua</span>
+        └── <span class="file">nvim-emmet.lua</span></div>
+
+<h2>Bootstrap flow</h2>
+<ol>
+  <li><code>init.lua</code> sets <code>vim.g.mapleader = " "</code> and prepends lazy.nvim to rtp.</li>
+  <li>lazy.nvim loads <strong>NvChad/NvChad</strong> (<code>branch = "v2.5"</code>) plus <code>{ import = "plugins" }</code>.</li>
+  <li>Base46 theme cache is loaded (<code>defaults</code>, <code>statusline</code>).</li>
+  <li><code>options.lua</code> extends NvChad options; <code>mappings.lua</code> runs on schedule.</li>
+</ol>
+
+<h2>Key files</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>init.lua</code></td>
+        <td>Entry point; lazy bootstrap, theme dofiles, schedules mappings</td>
+      </tr>
+      <tr>
+        <td><code>lua/chadrc.lua</code></td>
+        <td>NvChad options: base46 theme, nvdash buttons, Mason package list</td>
+      </tr>
+      <tr>
+        <td><code>lua/configs/lspconfig.lua</code></td>
+        <td>Enables language servers via Neovim 0.11 API</td>
+      </tr>
+      <tr>
+        <td><code>lua/configs/conform.lua</code></td>
+        <td>Format-on-save formatters per filetype</td>
+      </tr>
+      <tr>
+        <td><code>lua/configs/telescope.lua</code></td>
+        <td>Framework-aware search excludes</td>
+      </tr>
+      <tr>
+        <td><code>lua/mappings.lua</code></td>
+        <td>TMUX nav, DAP, gitsigns, persistence, leetcode, OpenCode, competitive</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Lazy loading</h2>
+<p>
+  <code>configs/lazy.lua</code> sets <code>defaults.lazy = true</code> and disables several built-in
+  rtp plugins for faster startup. Plugins with explicit <code>lazy = false</code> (NvChad, OpenCode,
+  leetcode.nvim, vim-tmux-navigator) load at startup.
+</p>
+
+<div class="callout warning">
+  <strong>Neovim 0.11 LSP API</strong>
+  Server configuration uses <code>vim.lsp.config(name, cfg)</code> followed by
+  <code>vim.lsp.enable(name)</code>. NvChad defaults still provide on_attach, capabilities, and
+  diagnostics styling via <code>require("nvchad.configs.lspconfig").defaults()</code>.
+</div>

@@ -1,40 +1,29 @@
--- load defaults i.e lua_lsp
 require("nvchad.configs.lspconfig").defaults()
 
-local lspconfig = require "lspconfig"
-local on_init = require("nvchad.configs.lspconfig").on_init
-
--- EXAMPLE
-local servers = { "cssls" } -- removed html from here
-local nvlsp = require "nvchad.configs.lspconfig"
-
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  lspconfig[lsp].setup {
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  }
+local function enable(name, cfg)
+  vim.lsp.config(name, cfg or {})
+  vim.lsp.enable(name)
 end
 
-local on_attach = require("nvchad.configs.lspconfig").on_attach
-local capabilities = require("nvchad.configs.lspconfig").capabilities
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == "clangd" then
+      client.server_capabilities.documentFormattingProvider = false
+      client.server_capabilities.documentRangeFormattingProvider = false
+    end
+  end,
+})
 
--- HTML LSP with HEEx support
-lspconfig.html.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-  filetypes = { "html", "heex" }, -- Add heex here
-}
+enable("cssls")
 
--- go LSP
-lspconfig.gopls.setup {
-  on_attach = on_attach,
-  capabilities = capabilities,
+enable("html", {
+  filetypes = { "html", "heex" },
+})
+
+enable("gopls", {
   cmd = { "gopls" },
   filetypes = { "go", "gomod", "gowork", "gotmpl" },
-  -- root_dir = util.root_pattern("go.work", "go.mod", ".git"),
   settings = {
     gopls = {
       completeUnimported = true,
@@ -45,44 +34,33 @@ lspconfig.gopls.setup {
       gofumpt = true,
     },
   },
-}
+})
 
-local python_servers = {
-  "pyright",
-  "ruff",
-}
-
-for _, lsp in ipairs(python_servers) do
-  lspconfig[lsp].setup {
-    on_attach = on_attach,
-    capabilities = capabilities,
-    filetypes = { "python" },
-    root_dir = function(fname)
-      -- return util.root_pattern("pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git")(fname) or util.path.dirname(fname)
-    end,
-    settings = {
-      python = {
-        analysis = {
-          typeCheckingMode = "basic", -- or "strict"
-          autoSearchPaths = true,
-          useLibraryCodeForTypes = true,
-          diagnosticMode = "workspace",
-        },
+enable("pyright", {
+  filetypes = { "python" },
+  root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
+  settings = {
+    python = {
+      analysis = {
+        typeCheckingMode = "basic",
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "workspace",
       },
     },
-  }
-end
+  },
+})
 
--- TypeScript LSP
-lspconfig.ts_ls.setup {
-  on_attach = on_attach,
-  capabilities = capabilities,
-}
+enable("ruff", {
+  filetypes = { "python" },
+  root_markers = { "pyproject.toml", "ruff.toml", ".git" },
+})
 
--- Tailwind CSS LSP with HEEx support
-lspconfig.tailwindcss.setup {
-  on_attach = on_attach,
-  capabilities = capabilities,
+enable("ts_ls", {
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+})
+
+enable("tailwindcss", {
   filetypes = {
     "html",
     "css",
@@ -97,10 +75,7 @@ lspconfig.tailwindcss.setup {
     "elixir",
     "eelixir",
   },
-  root_dir = function(fname)
-    local util = require "lspconfig.util"
-    return util.root_pattern("tailwind.config.js", "tailwind.config.ts", "assets/css/app.css", "mix.exs")(fname)
-  end,
+  root_markers = { "tailwind.config.js", "tailwind.config.ts", "assets/css/app.css", "mix.exs", ".git" },
   init_options = {
     userLanguages = {
       elixir = "html-eex",
@@ -118,20 +93,17 @@ lspconfig.tailwindcss.setup {
       experimental = {
         classRegex = {
           [[class: "([^"]*)]],
-          [[class: '([^']*)]],
+          [[class: '([^']*)']],
           '~H""".*class="([^"]*)".*"""',
-          [[class="([^"]*)]],
+          [[class="([^"]*)"]],
         },
       },
       validate = true,
     },
   },
-}
+})
 
--- emmet lsp with HEEx support
-lspconfig.emmet_language_server.setup {
-  on_attach = on_attach,
-  capabilities = capabilities,
+enable("emmet_language_server", {
   filetypes = {
     "css",
     "eruby",
@@ -144,59 +116,37 @@ lspconfig.emmet_language_server.setup {
     "pug",
     "typescript",
     "typescriptreact",
-    "heex", -- Add heex here for Emmet support
+    "heex",
   },
   init_options = {
-    ---@type table<string, string>
     includeLanguages = {},
-    --- @type string[]
     excludeLanguages = {},
-    --- @type string[]
     extensionsPath = {},
-    --- @type table<string, any> [Emmet Docs](https://docs.emmet.io/customization/preferences/)
     preferences = {},
-    --- @type boolean Defaults to `true`
     showAbbreviationSuggestions = true,
-    --- @type "always" | "never" Defaults to `"always"`
     showExpandedAbbreviation = "always",
-    --- @type boolean Defaults to `false`
     showSuggestionsAsSnippets = false,
-    --- @type table<string, any> [Emmet Docs](https://docs.emmet.io/customization/syntax-profiles/)
     syntaxProfiles = {},
-    --- @type table<string, string> [Emmet Docs](https://docs.emmet.io/customization/snippets/#variables)
     variables = {},
   },
-}
+})
 
--- c & cpp setup
-lspconfig.clangd.setup {
-  on_attach = function(client, bufnr)
-    client.server_capabilities.documentFormattingProvider = false
-    client.server_capabilities.documentRangeFormattingProvider = false
-    on_attach(client, bufnr)
-  end,
-  on_init = on_init,
-  capabilities = capabilities,
-}
+enable("clangd", {
+  filetypes = { "c", "cpp" },
+})
 
--- elixir LSP (ElixirLS)
-lspconfig.elixirls.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-
+enable("elixirls", {
   cmd = { "elixir-ls" },
   filetypes = { "elixir", "eelixir", "heex" },
-
   settings = {
     elixirLS = {
       dialyzerEnabled = true,
-      fetchDeps = false, -- set true if you want auto deps fetching
+      fetchDeps = false,
       enableTestLenses = true,
       suggestSpecs = true,
     },
   },
-}
+})
 
 vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
   callback = function()

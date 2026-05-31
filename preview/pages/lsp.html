@@ -1,0 +1,140 @@
+<div class="page-header">
+  <h1>LSP</h1>
+  <p class="lead">
+    Language servers are configured with Neovim 0.11's <code>vim.lsp.config</code> and
+    <code>vim.lsp.enable</code>. NvChad defaults supply capabilities, on_attach mappings, and
+    diagnostic styling.
+  </p>
+</div>
+
+<h2>Setup pattern</h2>
+<pre><code>require("nvchad.configs.lspconfig").defaults()
+
+local function enable(name, cfg)
+  vim.lsp.config(name, cfg or {})
+  vim.lsp.enable(name)
+end</code></pre>
+
+<h2>Enabled servers</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Server</th>
+        <th>Filetypes</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>lua_ls</code></td>
+        <td>lua</td>
+        <td>Enabled by NvChad defaults (Neovim config Lua paths)</td>
+      </tr>
+      <tr>
+        <td><code>cssls</code></td>
+        <td>css</td>
+        <td>Default config</td>
+      </tr>
+      <tr>
+        <td><code>html</code></td>
+        <td>html, heex</td>
+        <td>Phoenix HEEx templates</td>
+      </tr>
+      <tr>
+        <td><code>gopls</code></td>
+        <td>go, gomod, gowork, gotmpl</td>
+        <td>gofumpt, unusedparams, completeUnimported</td>
+      </tr>
+      <tr>
+        <td><code>pyright</code></td>
+        <td>python</td>
+        <td>basic type checking, workspace diagnostics</td>
+      </tr>
+      <tr>
+        <td><code>ruff</code></td>
+        <td>python</td>
+        <td>Linting alongside pyright</td>
+      </tr>
+      <tr>
+        <td><code>ts_ls</code></td>
+        <td>javascript, jsx, typescript, tsx</td>
+        <td>TypeScript/JavaScript language service</td>
+      </tr>
+      <tr>
+        <td><code>tailwindcss</code></td>
+        <td>html, css, scss, js/ts/jsx/tsx, vue, svelte, heex, elixir, eelixir</td>
+        <td>Elixir HEEx class regex; userLanguages for eex</td>
+      </tr>
+      <tr>
+        <td><code>emmet_language_server</code></td>
+        <td>css, html, js/ts/jsx/tsx, heex, sass, scss, …</td>
+        <td>Abbreviation expansion in markup</td>
+      </tr>
+      <tr>
+        <td><code>clangd</code></td>
+        <td>c, cpp</td>
+        <td>Formatting disabled on attach (use conform)</td>
+      </tr>
+      <tr>
+        <td><code>elixirls</code></td>
+        <td>elixir, eelixir, heex</td>
+        <td>Dialyzer, test lenses, suggest @spec</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Go — gopls settings</h2>
+<pre><code>settings = {
+  gopls = {
+    completeUnimported = true,
+    usePlaceholders = true,
+    analyses = { unusedparams = true },
+    gofumpt = true,
+  },
+}</code></pre>
+
+<h2>Python — pyright + ruff</h2>
+<ul>
+  <li><strong>pyright:</strong> basic type checking, autoSearchPaths, workspace diagnostic mode</li>
+  <li><strong>ruff:</strong> fast linting; root markers <code>pyproject.toml</code>, <code>ruff.toml</code></li>
+</ul>
+
+<h2>Elixir — elixirls</h2>
+<ul>
+  <li>Dialyzer enabled; fetchDeps disabled for faster startup</li>
+  <li>Test lenses and @spec suggestions enabled</li>
+  <li>Codelens refresh on BufEnter / CursorHold / InsertLeave</li>
+  <li>Custom mapping <kbd>Space es</kbd> runs <code>vim.lsp.codelens.run()</code> for @spec</li>
+</ul>
+
+<h2>clangd formatting override</h2>
+<p>
+  On LspAttach, clangd's document formatting capabilities are disabled so
+  <strong>conform.nvim</strong> (<code>clang-format</code>) handles C/C++ formatting instead.
+</p>
+
+<h2>On-attach mappings (NvChad defaults)</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Key</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>gd</code></td><td>Go to definition</td></tr>
+      <tr><td><code>gD</code></td><td>Go to declaration</td></tr>
+      <tr><td><code>&lt;leader&gt;D</code></td><td>Go to type definition</td></tr>
+      <tr><td><code>&lt;leader&gt;ra</code></td><td>NvRenamer</td></tr>
+      <tr><td><code>&lt;leader&gt;wa</code></td><td>Add workspace folder</td></tr>
+      <tr><td><code>&lt;leader&gt;wr</code></td><td>Remove workspace folder</td></tr>
+      <tr><td><code>&lt;leader&gt;wl</code></td><td>List workspace folders</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Custom LSP mapping</h2>
+<p><kbd>Space lf</kbd> — open floating diagnostic window with rounded border.</p>

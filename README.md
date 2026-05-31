@@ -22,7 +22,7 @@ This Neovim configuration is based on the NvChad starter template, with addition
 1. Install Neovim. You can check out the official [docs](https://github.com/neovim/neovim/blob/master/INSTALL.md)
 2. Clone this configuration:
    ```bash
-   git clone https://github.com/jitesh117/nvim ~/.config/nvim && nvim
+   git clone https://github.com/vishal-kumar3/nvim ~/.config/nvim && nvim
    ```
 3. Run the following command inside Neovim to install all required language servers and formatters:
    ```vim
@@ -30,3 +30,7 @@ This Neovim configuration is based on the NvChad starter template, with addition
    ```
 
 Enjoy your enhanced Neovim experience!
+
+## Documentation site
+
+Browse the static docs in [`preview/`](preview/) (plugins, LSP, keybindings with search). Host on GitHub Pages using the `/preview` folder — see [`preview/README.md`](preview/README.md).

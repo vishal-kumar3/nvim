@@ -1,0 +1,128 @@
+<div class="page-header">
+  <h1>Languages</h1>
+  <p class="lead">
+    Supported languages: <strong>Go</strong>, <strong>Python</strong>, <strong>JavaScript /
+    TypeScript / JSX / TSX</strong>, <strong>C / C++</strong>, and <strong>Elixir</strong> (including
+    HEEx templates).
+  </p>
+</div>
+
+<h2>Treesitter parsers</h2>
+<p>Installed via nvim-treesitter <code>ensure_installed</code>:</p>
+<p>
+  <span class="badge badge--accent">lua</span>
+  <span class="badge badge--accent">javascript</span>
+  <span class="badge badge--accent">typescript</span>
+  <span class="badge badge--accent">tsx</span>
+  <span class="badge badge--accent">go</span>
+  <span class="badge badge--accent">python</span>
+  <span class="badge badge--accent">elixir</span>
+  <span class="badge badge--accent">c</span>
+  <span class="badge badge--accent">cpp</span>
+</p>
+
+<h2>Go</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>gopls</td><td>LSP — completion, diagnostics, refactoring</td></tr>
+      <tr><td>gopher.nvim</td><td>Struct tags (<kbd>Space gsj</kbd> / <kbd>Space gsy</kbd>)</td></tr>
+      <tr><td>nvim-dap-go</td><td>Debug tests (<kbd>Space dgt</kbd>, <kbd>Space dgl</kbd>)</td></tr>
+      <tr><td>gofumpt + goimports_reviser + golines</td><td>Format pipeline via conform</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Python</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>pyright</td><td>Type-aware LSP</td></tr>
+      <tr><td>ruff</td><td>Fast linting</td></tr>
+      <tr><td>black</td><td>Formatting (conform)</td></tr>
+      <tr><td>debugpy</td><td>DAP debugging (Mason)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><code>expandtab = true</code> is set for Python buffers.</p>
+
+<h2>JavaScript / TypeScript / JSX / TSX</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ts_ls</td><td>JS/TS language service</td></tr>
+      <tr><td>eslint-lsp</td><td>Linting (Mason)</td></tr>
+      <tr><td>prettierd</td><td>Formatting via conform</td></tr>
+      <tr><td>tailwindcss</td><td>Class completion in markup + JS/TS</td></tr>
+      <tr><td>emmet_language_server</td><td>HTML/CSS abbreviations</td></tr>
+      <tr><td>nvim-ts-autotag</td><td>Auto-close/rename JSX tags</td></tr>
+      <tr><td>nvim-emmet</td><td>Wrap with abbreviation (<kbd>Space xe</kbd>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>C / C++</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>clangd</td><td>LSP (formatting disabled — use conform)</td></tr>
+      <tr><td>clang-format</td><td>Format on save</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Competitive programming</h3>
+<p>
+  <kbd>Space cf</kbd> creates a problem folder with <code>template.cpp</code>, main
+  <code>.cpp</code> file, and <code>tests/input.txt</code> + <code>tests/output.txt</code> in a split
+  layout.
+</p>
+
+<h2>Elixir</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>elixirls</td><td>LSP — Dialyzer, test lenses, @spec suggestions</td></tr>
+      <tr><td>tailwindcss</td><td>HEEx class detection with custom regex</td></tr>
+      <tr><td>html LSP</td><td>HEEx template support</td></tr>
+      <tr><td>mix format</td><td>elixir / eelixir / heex formatting</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><kbd>Space es</kbd> runs the @spec codelens action from elixirls.</p>
+
+<h2>Telescope ignores per ecosystem</h2>
+<p class="text-muted text-small">
+  See the <a href="#telescope">Telescope</a> page for vendor/, node_modules/, _build/, deps/, and
+  other language-specific search exclusions.
+</p>

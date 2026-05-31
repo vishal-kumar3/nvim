@@ -1,20 +1,19 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
-    opts = require "configs.conform",
+    opts = function()
+      return require "configs.conform"
+    end,
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
+    event = "User FilePost",
     config = function()
       require "configs.lspconfig"
     end,
   },
-  {
-    "williamboman/mason.nvim",
-  },
+
   {
     "mfussenegger/nvim-dap",
   },
@@ -27,13 +26,6 @@ return {
     end,
   },
 
-  {
-    "neovim/nvim-lspconfig",
-    config = function()
-      require "nvchad.configs.lspconfig"
-      require "configs.lspconfig"
-    end,
-  },
   {
     "olexsmir/gopher.nvim",
     ft = "go",
@@ -74,14 +66,4 @@ return {
       require("nvim-ts-autotag").setup()
     end,
   },
-
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
 }

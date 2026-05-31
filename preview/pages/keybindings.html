@@ -1,0 +1,179 @@
+<div class="page-header">
+  <h1>Keybindings</h1>
+  <p class="lead">Searchable reference for NvChad defaults plus custom mappings. Leader is <kbd>Space</kbd>.</p>
+</div>
+<section class="kb-section" data-category="general">
+  <h2>General</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;Space&gt;</code></td><td>Leader key</td></tr>
+    <tr><td><code>&lt;Esc&gt;</code></td><td>Clear search highlights</td></tr>
+    <tr><td><code>&lt;C-s&gt;</code></td><td>Save file</td></tr>
+    <tr><td><code>&lt;C-c&gt;</code></td><td>Copy whole file</td></tr>
+    <tr><td><code>&lt;leader&gt;n</code></td><td>Toggle absolute line numbers</td></tr>
+    <tr><td><code>&lt;leader&gt;rn</code></td><td>Toggle relative line numbers</td></tr>
+    <tr><td><code>&lt;leader&gt;ch</code></td><td>Open NvCheatsheet</td></tr>
+    <tr><td><code>&lt;leader&gt;/</code></td><td>Toggle comment (normal &amp; visual)</td></tr>
+    <tr><td><code>&lt;leader&gt;fm</code></td><td>Format file (conform, LSP fallback)</td></tr>
+    <tr><td><code>&lt;C-t&gt;</code></td><td>Open NvChad menu (keyboard)</td></tr>
+    <tr><td><code>&lt;RightMouse&gt;</code></td><td>Open context menu (default / NvimTree)</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="navigation">
+  <h2>Navigation</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>j</code></td><td>Move down by visual line (gj)</td></tr>
+    <tr><td><code>k</code></td><td>Move up by visual line (gk)</td></tr>
+    <tr><td><code>&lt;C-h&gt;</code></td><td>TMUX pane left (overrides window left)</td></tr>
+    <tr><td><code>&lt;C-j&gt;</code></td><td>TMUX pane down (overrides window down)</td></tr>
+    <tr><td><code>&lt;C-k&gt;</code></td><td>TMUX pane up (overrides window up)</td></tr>
+    <tr><td><code>&lt;C-l&gt;</code></td><td>TMUX pane right (overrides window right)</td></tr>
+    <tr><td><code>&lt;C-n&gt;</code></td><td>Toggle NvimTree</td></tr>
+    <tr><td><code>&lt;leader&gt;e</code></td><td>Focus NvimTree</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="telescope">
+  <h2>Telescope</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;ff</code></td><td>Find files</td></tr>
+    <tr><td><code>&lt;leader&gt;fa</code></td><td>Find all files (hidden, no ignore)</td></tr>
+    <tr><td><code>&lt;leader&gt;fw</code></td><td>Live grep</td></tr>
+    <tr><td><code>&lt;leader&gt;fb</code></td><td>Find buffers</td></tr>
+    <tr><td><code>&lt;leader&gt;fh</code></td><td>Help tags</td></tr>
+    <tr><td><code>&lt;leader&gt;fo</code></td><td>Old files</td></tr>
+    <tr><td><code>&lt;leader&gt;fz</code></td><td>Fuzzy find in current buffer</td></tr>
+    <tr><td><code>&lt;leader&gt;ma</code></td><td>Marks</td></tr>
+    <tr><td><code>&lt;leader&gt;cm</code></td><td>Git commits</td></tr>
+    <tr><td><code>&lt;leader&gt;gt</code></td><td>Git status</td></tr>
+    <tr><td><code>&lt;leader&gt;pt</code></td><td>Pick hidden terminal</td></tr>
+    <tr><td><code>&lt;leader&gt;th</code></td><td>NvChad themes picker</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="lsp">
+  <h2>LSP</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>gd</code></td><td>Go to definition</td></tr>
+    <tr><td><code>gD</code></td><td>Go to declaration</td></tr>
+    <tr><td><code>&lt;leader&gt;D</code></td><td>Go to type definition</td></tr>
+    <tr><td><code>&lt;leader&gt;ra</code></td><td>NvRenamer (LSP rename UI)</td></tr>
+    <tr><td><code>&lt;leader&gt;wa</code></td><td>Add workspace folder</td></tr>
+    <tr><td><code>&lt;leader&gt;wr</code></td><td>Remove workspace folder</td></tr>
+    <tr><td><code>&lt;leader&gt;wl</code></td><td>List workspace folders</td></tr>
+    <tr><td><code>&lt;leader&gt;ds</code></td><td>Diagnostics → location list</td></tr>
+    <tr><td><code>&lt;leader&gt;lf</code></td><td>Floating diagnostic window</td></tr>
+    <tr><td><code>&lt;leader&gt;es</code></td><td>Elixir: run @spec codelens</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="completion">
+  <h2>Completion (insert)</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;C-Space&gt;</code></td><td>Trigger completion (insert)</td></tr>
+    <tr><td><code>&lt;C-n&gt;</code></td><td>Next completion item (insert)</td></tr>
+    <tr><td><code>&lt;C-p&gt;</code></td><td>Previous completion item (insert)</td></tr>
+    <tr><td><code>&lt;C-f&gt;</code></td><td>Scroll docs down (insert)</td></tr>
+    <tr><td><code>&lt;C-d&gt;</code></td><td>Scroll docs up (insert)</td></tr>
+    <tr><td><code>&lt;C-e&gt;</code></td><td>Close completion menu (insert)</td></tr>
+    <tr><td><code>&lt;CR&gt;</code></td><td>Confirm completion (insert)</td></tr>
+    <tr><td><code>&lt;Tab&gt;</code></td><td>Next item / Luasnip expand (insert)</td></tr>
+    <tr><td><code>&lt;S-Tab&gt;</code></td><td>Prev item / Luasnip jump back (insert)</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="git">
+  <h2>Git (Gitsigns)</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;ph</code></td><td>Gitsigns: preview hunk</td></tr>
+    <tr><td><code>&lt;leader&gt;bl</code></td><td>Gitsigns: blame line</td></tr>
+    <tr><td><code>&lt;leader&gt;tb</code></td><td>Gitsigns: toggle line blame</td></tr>
+    <tr><td><code>&lt;leader&gt;gd</code></td><td>Gitsigns: diff this</td></tr>
+    <tr><td><code>]h</code></td><td>Gitsigns: next hunk</td></tr>
+    <tr><td><code>[h</code></td><td>Gitsigns: previous hunk</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="dap">
+  <h2>DAP / Debugging</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;db</code></td><td>Toggle breakpoint</td></tr>
+    <tr><td><code>&lt;leader&gt;dus</code></td><td>Open DAP scopes sidebar</td></tr>
+    <tr><td><code>&lt;leader&gt;dgt</code></td><td>Debug Go test (dap-go)</td></tr>
+    <tr><td><code>&lt;leader&gt;dgl</code></td><td>Debug last Go test (dap-go)</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="terminal">
+  <h2>Terminal</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;h</code></td><td>New horizontal terminal</td></tr>
+    <tr><td><code>&lt;leader&gt;v</code></td><td>New vertical terminal</td></tr>
+    <tr><td><code>&lt;leader&gt;tt</code></td><td>Toggle horizontal terminal</td></tr>
+    <tr><td><code>&lt;leader&gt;tv</code></td><td>Toggle vertical terminal</td></tr>
+    <tr><td><code>&lt;A-h&gt;</code></td><td>Toggle horizontal terminal (alt)</td></tr>
+    <tr><td><code>&lt;A-v&gt;</code></td><td>Toggle vertical terminal (alt)</td></tr>
+    <tr><td><code>&lt;A-i&gt;</code></td><td>Toggle floating terminal</td></tr>
+    <tr><td><code>&lt;C-x&gt;</code></td><td>Exit terminal mode</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="buffer">
+  <h2>Buffer / Tabufline</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;Tab&gt;</code></td><td>Next buffer (tabufline)</td></tr>
+    <tr><td><code>&lt;S-Tab&gt;</code></td><td>Previous buffer (tabufline)</td></tr>
+    <tr><td><code>&lt;leader&gt;b</code></td><td>New empty buffer</td></tr>
+    <tr><td><code>&lt;leader&gt;x</code></td><td>Close buffer</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="go">
+  <h2>Go</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;gsj</code></td><td>Gopher: add json struct tags</td></tr>
+    <tr><td><code>&lt;leader&gt;gsy</code></td><td>Gopher: add yaml struct tags</td></tr>
+    <tr><td><code>&lt;leader&gt;xe</code></td><td>Emmet: wrap with abbreviation (Go/HTML)</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="session">
+  <h2>Session (Persistence)</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;qs</code></td><td>Persistence: restore session</td></tr>
+    <tr><td><code>&lt;leader&gt;ql</code></td><td>Persistence: restore last session</td></tr>
+    <tr><td><code>&lt;leader&gt;qd</code></td><td>Persistence: don't save current session</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="ai">
+  <h2>AI / OpenCode</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;oa</code></td><td>OpenCode: ask (@this)</td></tr>
+    <tr><td><code>&lt;leader&gt;os</code></td><td>OpenCode: select action</td></tr>
+    <tr><td><code>&lt;leader&gt;ot</code></td><td>OpenCode: toggle panel</td></tr>
+    <tr><td><code>&lt;leader&gt;oo</code></td><td>OpenCode: operator (add line)</td></tr>
+    <tr><td><code>&lt;S-C-u&gt;</code></td><td>OpenCode: scroll session half page up</td></tr>
+    <tr><td><code>&lt;S-C-d&gt;</code></td><td>OpenCode: scroll session half page down</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="leetcode">
+  <h2>LeetCode</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;lr</code></td><td>LeetCode: run tests</td></tr>
+    <tr><td><code>&lt;leader&gt;ls</code></td><td>LeetCode: submit solution</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="competitive">
+  <h2>Competitive programming</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;cf</code></td><td>Create C++ problem folder (template.cpp, tests/input.txt, output.txt)</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="whichkey">
+  <h2>WhichKey</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;leader&gt;wK</code></td><td>WhichKey: show all keymaps</td></tr>
+    <tr><td><code>&lt;leader&gt;wk</code></td><td>WhichKey: query lookup</td></tr>
+  </tbody></table></div>
+</section>
+<section class="kb-section" data-category="insert">
+  <h2>Insert mode</h2>
+  <div class="table-wrap"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody>
+    <tr><td><code>&lt;C-b&gt;</code></td><td>Move to beginning of line</td></tr>
+    <tr><td><code>&lt;C-e&gt;</code></td><td>Move to end of line</td></tr>
+    <tr><td><code>&lt;C-h&gt;</code></td><td>Delete word backward (custom; overrides left arrow)</td></tr>
+    <tr><td><code>&lt;C-l&gt;</code></td><td>Move right</td></tr>
+    <tr><td><code>&lt;C-j&gt;</code></td><td>Move down</td></tr>
+    <tr><td><code>&lt;C-k&gt;</code></td><td>Move up</td></tr>
+  </tbody></table></div>
+</section>
